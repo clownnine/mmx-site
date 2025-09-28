@@ -1,0 +1,313 @@
+/* General */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url("assets/bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  position: relative;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(0, 0, 50, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+}
+
+.token-logo {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+
+nav a {
+  margin: 0 15px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cta-btn {
+  padding: 10px 20px;
+  border: none;
+  background: #ffcc00;
+  color: #000;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Wallet Info */
+.wallet-info {
+  font-weight: bold;
+  margin-left: 15px;
+  color: #00ffcc;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* dark overlay only for hero */
+  z-index: -1;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.8); /* improves readability */
+}
+
+.hero-btn {
+  padding: 12px 24px;
+  margin-top: 20px;
+  background: #ffcc00;
+  color: #000;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Sections */
+.section {
+  padding: 60px 20px;
+  text-align: center;
+  margin: 20px auto;
+  max-width: 1000px;
+
+  /* Glassmorphism effect */
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.section.dark {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Tokenomics Grid */
+.tokenomics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.tokenomics-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+
+/* Presale Progress */
+.progress-container {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  height: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: #ffcc00;
+  height: 100%;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.buy-btn {
+  padding: 12px 24px;
+  margin-top: 20px;
+  background: #28a745;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.buy-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+/* Roadmap */
+.roadmap-timeline {
+  max-width: 800px;
+  margin: auto;
+}
+
+.roadmap-item {
+  margin: 30px 0;
+  text-align: left;
+  color: #f1f1f1;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+/* Socials */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 2rem;
+}
+
+.social-links a {
+  color: #fff;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: #ffcc00;
+}
+
+/* Footer */
+footer {
+  padding: 20px;
+  text-align: center;
+  background: rgba(0, 0, 50, 0.8);
+}
+
+/* === WALLET MODAL === */
+#wallet-modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5); /* dark overlay */
+  z-index: 9999; /* on top of everything */
+}
+
+#wallet-modal > div {
+  position: relative;
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  background: rgba(0,0,0,0.8);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  z-index: 10000; /* modal content above overlay */
+  text-align: center;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #ffcc00;
+}
+
+.wallet-option {
+  margin: 10px 0;
+  cursor: pointer;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.wallet-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile-friendly wallet modal */
+@media (max-width: 768px) {
+  #wallet-modal > div {
+    width: 90%;
+    margin: 50px auto;
+    max-width: none;
+  }
+  
+  .wallet-option {
+    padding: 15px;
+    font-size: 1.1rem;
+  }
+  
+  header {
+    padding: 15px 20px;
+    flex-wrap: wrap;
+  }
+  
+  nav {
+    order: 3;
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+  }
+  
+  nav a {
+    margin: 0 8px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Better wallet info display for mobile */
+@media (max-width: 480px) {
+  .wallet-info {
+    font-size: 0.8rem;
+  }
+  
+  #disconnect-wallet {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .section {
+    padding: 40px 15px;
+    margin: 10px auto;
+  }
+}
+
+/* Header responsiveness */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  .logo {
+    margin-bottom: 10px;
+  }
+  
+  nav {
+    margin: 10px 0;
+  }
+  
+  .wallet-ui {
+    margin-top: 10px;
+  }
+}
